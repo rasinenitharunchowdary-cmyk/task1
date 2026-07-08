@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-slate-100 bg-[#0a0a0a] overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0a0a0a];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#1e1e1e] rounded-full hover:bg-slate-600 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-[#121212]/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 8px 32px 0 rgba(0,0,0,0.3);
+  }
+  
+  .glass-input {
+    @apply bg-[#1e1e1e]/50 backdrop-blur-md border border-white/10 focus:border-primary-500/50 shadow-inner;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-300 via-primary-500 to-purple-500;
+  }
+}
